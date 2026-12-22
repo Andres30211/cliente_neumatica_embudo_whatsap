@@ -1,803 +1,448 @@
 :host {
-
+  --workspace-bg: #edf2f4;
+  --surface: #ffffff;
+  --surface-muted: #f6f8f9;
+  --border: #e0e7e9;
+  --text: #1d2b32;
+  --muted: #667780;
+  --green: #167c5a;
+  --green-dark: #106448;
+  --green-soft: #e8f5ef;
   display: block;
-
   width: 100%;
-
   min-height: 100vh;
-
-  --background: #eef1f5;
-  --panel: #f8fafc;
-  --border: #cbd2d9;
-  --text: #16191c;
-  --muted: #68737d;
-  --blue: #23689b;
-  --blue-dark: #1b547d;
-
+  color: var(--text);
+  background: var(--workspace-bg);
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
 }
 
-
-/* =========================================================
-   LAYOUT PRINCIPAL
-   ========================================================= */
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
 
 .contacts-layout {
-
   width: 100%;
-
   min-height: 100vh;
-
-  background: var(--background);
-
-  box-sizing: border-box;
-
+  background: var(--workspace-bg);
 }
-
-
-/* =========================================================
-   MAIN
-   ========================================================= */
 
 .main-content {
-
   display: flex;
-
   min-width: 0;
-
 }
-
-
-/* =========================================================
-   PAGE
-   ========================================================= */
 
 .page {
-
-  flex: 1;
-
+  flex: 1 1 auto;
   min-width: 0;
-
-  padding: 20px;
-
+  padding: clamp(1rem, 2.2vw, 1.75rem);
   overflow-x: hidden;
-
-  box-sizing: border-box;
-
 }
-
 
 .page__header {
-
-  margin-bottom: 12px;
-
+  margin: 0 auto 1rem;
+  max-width: 1560px;
 }
-
 
 .page__header h1 {
-
   margin: 0;
-
-  color: #111;
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  font-size: 24px;
-
-  font-weight: 700;
-
+  color: #172b33;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
 }
-
-
-/* =========================================================
-   PANEL
-   ========================================================= */
 
 .contacts-panel {
-
-  width: 100%;
-
-  background: rgba(248, 250, 252, .95);
-
-  border: 1px solid var(--border);
-
-  border-radius: 9px;
-
-  box-shadow:
-    0 8px 20px rgba(40, 55, 70, .12);
-
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: 1rem;
   overflow: hidden;
-
-  box-sizing: border-box;
-
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 14px 38px rgb(27 50 59 / 8%), 0 2px 8px rgb(27 50 59 / 3%);
 }
-
-
-/* =========================================================
-   WORKSPACE
-   ========================================================= */
 
 .whatsapp-workspace {
-
   display: grid;
-
-  grid-template-columns:
-    minmax(340px, 390px)
-    minmax(0, 1fr);
-
+  grid-template-columns: minmax(310px, 360px) minmax(0, 1fr);
   width: 100%;
-
-  height: calc(100vh - 190px);
-
-  min-height: 580px;
-
+  height: clamp(560px, calc(100vh - 250px), 860px);
+  min-height: 560px;
   overflow: hidden;
-
-  background: #ffffff;
-
+  background: var(--surface);
+  border: 1px solid #e4eaec;
+  border-radius: 15px;
 }
-
-
-/* =========================================================
-   COLUMNA IZQUIERDA
-   ========================================================= */
 
 .whatsapp-workspace__sidebar {
-
   display: flex;
-
-  flex-direction: column;
-
   min-width: 0;
-
   min-height: 0;
-
+  flex-direction: column;
   overflow: hidden;
-
-  background: #f1f4f7;
-
-  border-right: 1px solid #d6dde3;
-
+  background: var(--surface-muted);
+  border-right: 1px solid var(--border);
 }
-
-
-/* =========================================================
-   HEADER DE CONVERSACIONES
-   ========================================================= */
 
 .conversation-list-header {
-
-  flex-shrink: 0;
-
   display: flex;
-
+  flex: 0 0 auto;
+  min-height: 76px;
   align-items: center;
-
   justify-content: space-between;
-
-  gap: 12px;
-
-  min-height: 66px;
-
-  padding: 10px 15px;
-
-  box-sizing: border-box;
-
-  background: #ffffff;
-
-  border-bottom: 1px solid #dfe5e9;
-
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
-
 
 .conversation-list-header__label {
-
   display: block;
-
-  margin-bottom: 2px;
-
-  color: #28734c;
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  font-size: 9px;
-
-  font-weight: 700;
-
-  letter-spacing: .08em;
-
+  margin-bottom: 0.25rem;
+  color: var(--green);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
-
 
 .conversation-list-header h2 {
-
   margin: 0;
-
-  color: #202b33;
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  font-size: 16px;
-
-  font-weight: 700;
-
+  color: #1d2b32;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
-
 
 .conversation-list-header__count {
-
   display: inline-flex;
-
+  min-width: 2rem;
+  height: 2rem;
   align-items: center;
-
   justify-content: center;
-
-  min-width: 28px;
-
-  height: 28px;
-
-  padding: 0 7px;
-
-  box-sizing: border-box;
-
-  border-radius: 14px;
-
-  background: #e5ecef;
-
-  color: #53636d;
-
-  font-size: 11px;
-
-  font-weight: 700;
-
+  padding-inline: 0.55rem;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border: 1px solid #cde9da;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 750;
 }
-
-
-/* =========================================================
-   LISTADO
-   ========================================================= */
 
 .registry {
-
-  flex: 1;
-
-  min-height: 0;
-
   display: flex;
-
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
   flex-direction: column;
-
   align-items: stretch;
-
-  width: 100%;
-
   gap: 0;
-
-  padding: 0;
-
-  overflow-y: auto;
-
+  padding: 0.35rem;
   overflow-x: hidden;
-
-  background: #f4f6f8;
-
-  box-sizing: border-box;
-
+  overflow-y: auto;
+  background: #f6f8f9;
+  scrollbar-color: #c8d5d5 transparent;
+  scrollbar-width: thin;
 }
-
 
 .registry > whatsapp-embudo {
-
   display: block;
-
   width: 100%;
-
   min-width: 0;
-
   flex: 0 0 auto;
-
+  border-bottom: 1px solid #e9eef0;
+  border-radius: 10px;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
 }
 
+.registry > whatsapp-embudo:hover {
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(28 55 62 / 7%);
+}
 
 .registry > * {
-
   box-sizing: border-box;
-
 }
-
-
-/* =========================================================
-   COLUMNA DERECHA
-   ========================================================= */
 
 .whatsapp-workspace__chat {
-
   min-width: 0;
-
   min-height: 0;
-
   overflow: hidden;
-
-  background: #14191d;
-
+  background: #11191e;
 }
-
 
 .whatsapp-workspace__chat > conversation-chat {
-
   display: block;
-
   width: 100%;
-
   height: 100%;
-
   min-width: 0;
-
   min-height: 0;
-
 }
 
-
-/* =========================================================
-   CHAT VACÍO
-   ========================================================= */
+.conversation-empty-state,
+.empty-conversations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
 
 .conversation-empty-state {
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  justify-content: center;
-
   width: 100%;
-
   height: 100%;
-
-  padding: 30px;
-
-  box-sizing: border-box;
-
-  text-align: center;
-
-  background: #f8fafb;
-
+  background: linear-gradient(145deg, #f8fbf9, #eef5f1);
 }
 
-
-.conversation-empty-state__icon {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  width: 72px;
-
-  height: 72px;
-
-  margin-bottom: 18px;
-
+.conversation-empty-state__icon,
+.empty-conversations__icon {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  place-items: center;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border: 1px solid #cfe8d9;
   border-radius: 50%;
-
-  background: #e4eaee;
-
-  font-size: 32px;
-
+  font-size: 1.65rem;
 }
-
 
 .conversation-empty-state h2 {
-
-  margin: 0 0 8px;
-
-  color: #26343d;
-
-  font-size: 22px;
-
+  margin: 0 0 0.45rem;
+  color: #1c302a;
+  font-size: 1.4rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
 }
-
 
 .conversation-empty-state p {
-
+  max-width: 24rem;
   margin: 0;
-
-  color: #66757e;
-
-  font-size: 14px;
-
+  color: #61746b;
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
-
-.conversation-empty-state span {
-
-  margin-top: 10px;
-
-  color: #8a969d;
-
-  font-size: 11px;
-
+.conversation-empty-state > span {
+  max-width: 24rem;
+  margin-top: 0.85rem;
+  color: #87958e;
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
-
-
-/* =========================================================
-   SIN CONVERSACIONES
-   ========================================================= */
 
 .empty-conversations {
-
   width: 100%;
-
-  box-sizing: border-box;
-
-  padding: 60px 25px;
-
-  text-align: center;
-
-  background: #f8fafc;
-
+  min-height: 16rem;
+  color: var(--muted);
 }
-
 
 .empty-conversations__icon {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  width: 64px;
-
-  height: 64px;
-
-  margin: 0 auto 15px;
-
-  border-radius: 50%;
-
-  background: #e7edf3;
-
-  font-size: 30px;
-
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
 }
-
 
 .empty-conversations h3 {
-
-  margin: 0 0 8px;
-
-  color: #222;
-
-  font-size: 18px;
-
+  margin: 0 0 0.4rem;
+  color: #34454b;
+  font-size: 1rem;
+  font-weight: 700;
 }
-
 
 .empty-conversations p {
-
+  max-width: 17rem;
   margin: 0;
-
   color: var(--muted);
-
-  font-size: 14px;
-
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
-
-
-/* =========================================================
-   PAGINACIÓN
-   ========================================================= */
 
 .pagination {
-
-  flex-shrink: 0;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-
-  gap: 7px;
-
-  padding: 9px 8px;
-
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--surface);
   border-top: 1px solid var(--border);
-
-  background: #f8fafc;
-
 }
-
 
 .pagination__info {
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
-  gap: 5px;
-
-  color: #4d5961;
-
-  font-size: 11px;
-
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.72rem;
   white-space: nowrap;
-
 }
-
 
 .pagination__info strong {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  min-width: 25px;
-
-  height: 25px;
-
-  padding: 0 4px;
-
-  border: 1px solid #bfc7cf;
-
-  border-radius: 5px;
-
-  background: #fff;
-
-  color: #173b59;
-
-  font-weight: 600;
-
+  display: grid;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  padding-inline: 0.3rem;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border: 1px solid #cde9da;
+  border-radius: 7px;
+  font-weight: 750;
 }
-
 
 .pagination__controls {
-
   display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 2px;
-
   max-width: 100%;
-
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
 }
-
 
 .pagination button {
-
   display: inline-flex;
-
+  min-width: 2rem;
+  height: 2rem;
   align-items: center;
-
   justify-content: center;
-
-  height: 28px;
-
   border: 1px solid transparent;
-
-  border-radius: 5px;
-
+  border-radius: 8px;
+  color: #52636b;
   background: transparent;
-
-  color: #173b59;
-
-  font-size: 11px;
-
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
   cursor: pointer;
-
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
-
-.pagination__number {
-
-  min-width: 27px;
-
-  padding: 0 5px;
-
+.pagination__number:hover:not(:disabled),
+.pagination__arrow:hover:not(:disabled) {
+  color: var(--green-dark);
+  background: #edf6f1;
+  border-color: #d7eadf;
 }
-
-
-.pagination__number:hover:not(:disabled) {
-
-  background: #e2e9ef;
-
-}
-
 
 .pagination__number--active {
-
-  background: var(--blue) !important;
-
-  border-color: var(--blue) !important;
-
   color: #fff !important;
-
-  font-weight: 600;
-
+  background: var(--green) !important;
+  border-color: var(--green) !important;
+  box-shadow: 0 3px 8px rgb(22 124 90 / 20%);
 }
-
 
 .pagination__arrow {
-
-  width: 28px;
-
-  border-color: #d0d7de !important;
-
+  border-color: #e1e8e9 !important;
   background: #fff !important;
-
-  font-size: 18px !important;
-
+  font-size: 1.15rem !important;
 }
-
 
 .pagination__next {
-
-  gap: 4px;
-
-  padding: 0 8px;
-
-  background: var(--blue) !important;
-
-  border-color: var(--blue) !important;
-
+  gap: 0.25rem;
+  padding-inline: 0.7rem;
   color: #fff !important;
-
+  background: var(--green) !important;
+  border-color: var(--green) !important;
 }
 
+.pagination__next:hover:not(:disabled) {
+  background: var(--green-dark) !important;
+  border-color: var(--green-dark) !important;
+  transform: translateY(-1px);
+}
 
 .pagination__next-icon {
-
-  font-size: 17px;
-
+  font-size: 1rem;
 }
-
 
 .pagination__ellipsis {
-
   display: inline-flex;
-
+  min-width: 1rem;
+  height: 2rem;
   align-items: center;
-
   justify-content: center;
-
-  min-width: 15px;
-
-  height: 28px;
-
-  color: #7b8791;
-
-  font-size: 11px;
-
+  color: #91a0a5;
+  font-size: 0.75rem;
 }
-
 
 .pagination button:disabled {
-
-  opacity: .4;
-
+  opacity: 0.42;
   cursor: not-allowed;
-
 }
 
-
-/* =========================================================
-   TABLET
-   ========================================================= */
+.pagination button:focus-visible {
+  outline: 3px solid rgb(22 124 90 / 32%);
+  outline-offset: 2px;
+}
 
 @media (max-width: 1000px) {
-
   .whatsapp-workspace {
-
-    grid-template-columns:
-      minmax(300px, 340px)
-      minmax(0, 1fr);
-
+    grid-template-columns: minmax(285px, 320px) minmax(0, 1fr);
   }
-
 }
-
-
-/* =========================================================
-   MÓVIL
-   ========================================================= */
 
 @media (max-width: 760px) {
-
   .page {
-
-    padding: 12px;
-
+    padding: 0.85rem;
   }
 
-
-  .page__header h1 {
-
-    font-size: 20px;
-
+  .contacts-panel {
+    padding: 0.65rem;
+    border-radius: 14px;
   }
-
 
   .whatsapp-workspace {
-
-    grid-template-columns: 1fr;
-
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
-
     min-height: 0;
-
   }
-
 
   .whatsapp-workspace__sidebar {
-
-    min-height: 420px;
-
-    max-height: 520px;
-
+    min-height: 400px;
+    max-height: 500px;
     border-right: 0;
-
-    border-bottom: 1px solid #d6dde3;
-
+    border-bottom: 1px solid var(--border);
   }
-
 
   .whatsapp-workspace__chat {
-
-    min-height: 600px;
-
+    min-height: 580px;
   }
 
+  .conversation-empty-state {
+    min-height: 580px;
+  }
 }
 
-
-/* =========================================================
-   MUY PEQUEÑO
-   ========================================================= */
-
 @media (max-width: 400px) {
-
   .page {
-
-    padding: 8px;
-
+    padding: 0.5rem;
   }
 
+  .contacts-panel {
+    padding: 0.4rem;
+  }
 
   .pagination__controls {
-
     flex-wrap: wrap;
-
   }
-
 
   .pagination__next span:first-child {
-
     display: none;
-
   }
-
 
   .pagination__next {
-
-    width: 30px;
-
+    width: 2rem;
     padding: 0;
-
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .registry > whatsapp-embudo,
+  .pagination button {
+    transition: none;
+  }
 }

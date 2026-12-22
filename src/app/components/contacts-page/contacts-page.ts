@@ -234,13 +234,28 @@ export class ContactsPage implements OnInit {
 
     if (selected?.conversationId === conversation.conversationId) {
 
+      const assignedUserId = conversation.assignedUserId ?? selected.assignedUserId;
+      const assignedUserName = conversation.assignedUserName ?? selected.assignedUserName;
+      const selectedChatMetadataChanged =
+        selected.status !== conversation.status ||
+        selected.assignedUserId !== assignedUserId ||
+        selected.assignedUserName !== assignedUserName ||
+        selected.contactName !== (conversation.contactName ?? selected.contactName) ||
+        selected.phone !== (conversation.phone ?? selected.phone);
+
+      // Los resúmenes de mensajes actualizan la lista lateral, pero no
+      // deben reemplazar el input del chat abierto y provocar una recarga.
+      if (!selectedChatMetadataChanged) {
+        return;
+      }
+
       this.selectedConversation.set({
 
         ...selected, ...conversation,
 
-        assignedUserId: conversation.assignedUserId ?? selected.assignedUserId,
+        assignedUserId,
 
-        assignedUserName: conversation.assignedUserName ?? selected.assignedUserName
+        assignedUserName
 
       });
 

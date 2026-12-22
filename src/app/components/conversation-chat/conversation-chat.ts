@@ -822,6 +822,8 @@ export class ConversationChat implements OnChanges, OnDestroy {
 
           }
 
+          const shouldStickToBottom = this.isNearBottom();
+
 
           const url =
             URL.createObjectURL(
@@ -840,9 +842,12 @@ export class ConversationChat implements OnChanges, OnDestroy {
 
           /**
            * Una imagen puede cambiar la altura
-           * total del chat.
+           * total del chat. Solo seguimos el cambio
+           * si el usuario ya estaba cerca del final.
            */
-          this.scrollToBottom();
+          if (shouldStickToBottom) {
+            this.scrollToBottom();
+          }
 
         },
 
@@ -1453,6 +1458,8 @@ export class ConversationChat implements OnChanges, OnDestroy {
 
     }
 
+    const shouldStickToBottom = this.isNearBottom();
+
 
     this.conversation.messages.push(
       message
@@ -1482,7 +1489,9 @@ export class ConversationChat implements OnChanges, OnDestroy {
     this.cd.detectChanges();
 
 
-    this.scrollToBottom();
+    if (shouldStickToBottom) {
+      this.scrollToBottom();
+    }
 
   }
 
@@ -2290,6 +2299,21 @@ export class ConversationChat implements OnChanges, OnDestroy {
       50
     );
 
+  }
+
+  private isNearBottom(): boolean {
+    const container = this.elementRef.nativeElement.querySelector(
+      '.chat-messages'
+    ) as HTMLElement | null;
+
+    if (!container) {
+      return true;
+    }
+
+    const distanceFromBottom =
+      container.scrollHeight - container.scrollTop - container.clientHeight;
+
+    return distanceFromBottom <= 120;
   }
 
 
